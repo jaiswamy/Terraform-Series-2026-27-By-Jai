@@ -1,0 +1,2 @@
+- enable_dns_support = Can my VPC resolve DNS names?
+- enable_dns_hostnames = Can AWS assign DNS hostnames to my EC2 instances?

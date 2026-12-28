@@ -14,17 +14,6 @@ resource "aws_subnet" "pub_sn4" {
     cidr_block = "10.0.0.0/28"
 }
 
-resource "aws_instance" "server4" {
-    tags = {
-        Name = "server4"
-    }
-    ami = "ami-0b987af074c2b722b"
-    instance_type = "t3.micro"
-    key_name = "3t-pub"
-    subnet_id = aws_subnet.pub_sn4.id
-    associate_public_ip_address = true
-}
-
 resource "aws_internet_gateway" "ig4" {
     tags = {
         Name = "ig4"
@@ -47,6 +36,55 @@ resource "aws_route_table_association" "rt1" {
     subnet_id = aws_subnet.pub_sn4.id
     route_table_id = aws_route_table.rt1.id
 }
+
+resource "aws_security_group" "pub_sg" {
+    tags = {
+        Name = "pub_sg"
+    }
+    vpc_id = aws_vpc.myvpc4.id
+
+    ingress {
+        from_port = "22"
+        to_port = "22"
+        protocol = "tcp"
+        cidr_blocks = ["0.0.0.0/0"]
+    }
+
+    ingress {
+        from_port = "80"
+        to_port = "80"
+        protocol = "tcp"
+        cidr_blocks = ["0.0.0.0/0"]
+    }
+
+    egress {
+        from_port = 0
+        to_port = 0
+        protocol = "-1"
+        cidr_blocks = ["0.0.0.0/0"]
+    }
+}
+
+# you have to create key in Gitbash using "ssh-keygen"
+
+resource "aws_key_pair" "merry5" {
+    key_name = "merry5"
+    public_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAsSxl4x13CMPDMaJl0cMObElIVVqLMlC5lsnmPNubci VYTURRINSTALL@VTR2024002"
+}
+
+resource "aws_instance" "server25" {
+    tags = {
+        Name = "server25"
+    }
+    ami = "ami-0b987af074c2b722b"
+    instance_type = "t3.small"
+    key_name = "merry5"
+    subnet_id = aws_subnet.pub_sn4.id
+    associate_public_ip_address = true
+}
+
+
+
 
 
 

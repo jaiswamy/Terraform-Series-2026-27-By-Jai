@@ -82,10 +82,3 @@ resource "aws_instance" "server25" {
     subnet_id = aws_subnet.pub_sn4.id
     associate_public_ip_address = true
 }
-
-
-
-
-
-
-

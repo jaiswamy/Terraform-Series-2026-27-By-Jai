@@ -81,4 +81,5 @@ resource "aws_instance" "server25" {
     key_name = "merry5"
     subnet_id = aws_subnet.pub_sn4.id
     associate_public_ip_address = var.pub_ip
+    vpc_security_group_ids =  ["aws_security_group.pub_sg.id"]
 }

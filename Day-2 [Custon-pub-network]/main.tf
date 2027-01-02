@@ -81,4 +81,37 @@ resource "aws_instance" "server25" {
     key_name = "merry5"
     subnet_id = aws_subnet.pub_sn4.id
     associate_public_ip_address = true
+    vpc_security_group_ids = [aws_security_group.pub_sg.id]
+
+connection {
+    type = "ssh"
+    user = "ubuntu"
+    private_key = file("./merry5")
+    host = self.public_ip
+}
+
+provisioner "local-exec" {
+    command = "touch file500"
+}
+
+provisioner "remote-exec" {
+    inline = [
+        "sudo apt update && sudo apt install nginx -y",
+        "echo hello from aws >> file200"
+    ]
+}
+
+# File provisioner to copy a file from local to the remote EC2 instance
+provisioner "file" {
+    source      = "./index.html"  # Replace with the path to your local file
+    destination = "/tmp/index.html"  # Replace with the path on the remote instance
+}
+  
+# remote execution process 
+provisioner "remote-exec" {
+    inline = [
+        "sudo cp -r /tmp/index.html /var/www/html/index.html",
+        "sudo systemctl restart nginx"
+    ]
+}
 }
